@@ -12,7 +12,8 @@ on:
         default: false
         type: boolean
       clover:
-        description "Build in Clover, shader effects for the player and lyrics (see docs/clover.md)"
+        description:
+          "Build in Clover, shader effects for the player and lyrics (see docs/clover.md)"
         default: false
         type: boolean
       eevee_icons:
@@ -93,3 +94,4 @@ jobs:
             echo "- https://filebin.net/$BIN/$(basename "$f")" >> "$GITHUB_STEP_SUMMARY"
           done
           echo "- _filebin deletes bins after a few days of inactivity, download promptly._" >> "$GITHUB_STEP_SUMMARY"
+  
