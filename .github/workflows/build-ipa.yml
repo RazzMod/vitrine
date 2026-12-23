@@ -12,7 +12,7 @@ on:
         default: false
         type: boolean
       clover:
-        description: "Build in Clover, shader effects for the player and lyrics (see docs/clover.md)"
+        description "Build in Clover, shader effects for the player and lyrics (see docs/clover.md)"
         default: false
         type: boolean
       eevee_icons:
@@ -33,7 +33,7 @@ env:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v5
 
