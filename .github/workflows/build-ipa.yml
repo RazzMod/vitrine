@@ -54,8 +54,19 @@ jobs:
 
       - name: Install tools
         run: |
+          # pyzule-rw first, with retries: a transient DNS failure here
+          # (run #7, 31/12/2026) should fail fast / recover, not kill the
+          # job after the long Homebrew source builds on Intel.
+          for attempt in 1 2 3; do
+            python3 -m pip install --break-system-packages git+https://github.com/asdfzxcvbn/pyzule-rw.git && break
+            if [ "$attempt" = 3 ]; then
+              echo "::error::pyzule-rw install failed after 3 attempts"
+              exit 1
+            fi
+            echo "pyzule-rw install failed (attempt $attempt), retrying in 20s..."
+            sleep 20
+          done
           brew install make dpkg ldid
-          python3 -m pip install --break-system-packages git+https://github.com/asdfzxcvbn/pyzule-rw.git
 
       # Inputs reach the shell through the environment, never pasted into the script, so a link cannot run code.
       - name: Download IPA
